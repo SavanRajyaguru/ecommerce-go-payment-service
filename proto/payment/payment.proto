@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package payment;
+
+option go_package = "github.com/SavanRajyaguru/ecommerce-go-payment-service/proto/payment";
+
+service PaymentService {
+  rpc InitiatePayment (InitiatePaymentRequest) returns (InitiatePaymentResponse);
+}
+
+message InitiatePaymentRequest {
+  string order_id = 1;
+  string user_id = 2;
+  double amount = 3;
+}
+
+message InitiatePaymentResponse {
+  string transaction_id = 1;
+  string status = 2; // INITIATED, SUCCESS, FAILED
+  string payment_link = 3; // Optional, if Razorpay returns a link or if we return the order ID
+  string razorpay_order_id = 4;
+}
